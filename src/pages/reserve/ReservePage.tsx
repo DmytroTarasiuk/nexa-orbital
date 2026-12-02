@@ -85,8 +85,7 @@ export default function ReservePage() {
 
   // Persist the draft on every change so a reload never loses progress.
   useEffect(() => {
-    const persist = () =>
-      saveDraft({ step, tier, values: form.getValues(), idempotencyKey: idempotencyKey.current })
+    const persist = () => saveDraft({ step, tier, values: form.getValues(), idempotencyKey: idempotencyKey.current })
     persist()
     const sub = form.watch(persist)
     return () => sub.unsubscribe()
@@ -159,7 +158,8 @@ export default function ReservePage() {
       setSubmit({ status: 'success', result, firstName: payload.firstName })
       window.scrollTo({ top: 0 })
     } catch (err) {
-      const error = err instanceof RequestError ? err : new RequestError('unknown', 'Something went wrong. Please try again.')
+      const error =
+        err instanceof RequestError ? err : new RequestError('unknown', 'Something went wrong. Please try again.')
       if (error.fields) {
         for (const [name, message] of Object.entries(error.fields)) form.setError(name as keyof FormValues, { message })
         focusFirstError(form.formState.errors)
@@ -222,7 +222,7 @@ export default function ReservePage() {
                       </span>
                       <span
                         className={cn(
-                          'mt-2.5 hidden font-mono text-[0.625rem] uppercase tracking-[0.12em] transition-colors sm:block',
+                          'mt-2.5 hidden font-mono text-[0.625rem] tracking-[0.12em] uppercase transition-colors sm:block',
                           i === step ? 'text-fg' : reachable ? 'text-fg-2 group-hover:text-fg' : 'text-mute',
                         )}
                       >
@@ -239,7 +239,11 @@ export default function ReservePage() {
             <p className="eyebrow sm:hidden">
               Step {step + 1} of {STEPS.length} · {STEPS[step].label}
             </p>
-            <h1 ref={heading} tabIndex={-1} className="mt-2 text-[clamp(2rem,1.5rem+2.2vw,3.25rem)] leading-[1.04] font-medium tracking-[-0.035em] outline-none sm:mt-0">
+            <h1
+              ref={heading}
+              tabIndex={-1}
+              className="mt-2 text-[clamp(2rem,1.5rem+2.2vw,3.25rem)] leading-[1.04] font-medium tracking-[-0.035em] outline-none sm:mt-0"
+            >
               {COPY[step].title}
             </h1>
             <p className="mt-3 text-fg-2">{COPY[step].sub}</p>
@@ -250,8 +254,10 @@ export default function ReservePage() {
             <span className="text-fg">{tierById(tier).name}</span>
             {mission && <span>· {formatDay(mission.departsAt)}</span>}
             {cabin && <span>· {cabinById(cabin).name}</span>}
-            <span>· {guests} guest{guests > 1 ? 's' : ''}</span>
-            <span className="ml-auto tabular-nums text-fg">
+            <span>
+              · {guests} guest{guests > 1 ? 's' : ''}
+            </span>
+            <span className="ml-auto text-fg tabular-nums">
               {formatUsdCompact((tierById(tier).price + (cabin ? cabinById(cabin).supplement : 0)) * guests)}
             </span>
           </p>
@@ -341,14 +347,17 @@ export default function ReservePage() {
 function Shell({ step, children }: { step?: number; children: React.ReactNode }) {
   return (
     <div className="relative min-h-svh overflow-x-clip">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[60vh] bg-[radial-gradient(60%_60%_at_80%_0%,rgb(42_83_148/.25),transparent)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[60vh] bg-[radial-gradient(60%_60%_at_80%_0%,rgb(42_83_148/.25),transparent)]"
+      />
       <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink/75 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 md:px-10">
           <Link href="/" aria-label="NEXA home">
             <Logo />
           </Link>
           {step !== undefined && (
-            <p className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-mute sm:block">
+            <p className="hidden font-mono text-[0.6875rem] tracking-[0.14em] text-mute uppercase sm:block">
               Reserve a seat · {step + 1}/{STEPS.length}
             </p>
           )}

@@ -125,7 +125,11 @@ export function Nav() {
                   transition={{ delay: 0.05 + i * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                   className="border-b border-line"
                 >
-                  <a href={l.href} onClick={go(l.href)} className="flex items-baseline justify-between py-5 text-3xl font-medium tracking-tight">
+                  <a
+                    href={l.href}
+                    onClick={go(l.href)}
+                    className="flex items-baseline justify-between py-5 text-3xl font-medium tracking-tight"
+                  >
                     {l.label}
                     <span className="font-mono text-xs text-mute">0{i + 1}</span>
                   </a>

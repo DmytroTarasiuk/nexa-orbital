@@ -8,14 +8,25 @@ import { formatUsdCompact } from '../lib/format'
 function Check() {
   return (
     <svg viewBox="0 0 16 16" className="mt-1 size-3.5 shrink-0 text-flare" aria-hidden="true">
-      <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M3.5 8.5l3 3 6-7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
 
 export function Missions() {
   return (
-    <section id="missions" aria-labelledby="missions-title" className="relative mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+    <section
+      id="missions"
+      aria-labelledby="missions-title"
+      className="relative mx-auto max-w-[1440px] px-5 py-28 md:px-10 md:py-40"
+    >
       <SectionHeading
         index="04"
         label="Missions"
@@ -39,7 +50,7 @@ export function Missions() {
               )}
             >
               {t.featured && (
-                <span className="absolute right-6 top-6 rounded-full bg-flare/15 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-flare-2">
+                <span className="absolute top-6 right-6 rounded-full bg-flare/15 px-3 py-1 font-mono text-[0.625rem] tracking-[0.14em] text-flare-2 uppercase">
                   Most chosen
                 </span>
               )}
@@ -47,7 +58,7 @@ export function Missions() {
                 {t.days} days · {t.orbits} orbits
               </p>
               <h3 className="mt-5 text-4xl font-medium tracking-[-0.03em]">{t.name}</h3>
-              <p className="mt-3 min-h-[3rem] text-fg-2 text-pretty">{t.tagline}</p>
+              <p className="mt-3 min-h-[3rem] text-pretty text-fg-2">{t.tagline}</p>
 
               <p className="mt-8 flex items-baseline gap-2">
                 <span className="text-sm text-mute">from</span>
@@ -79,7 +90,8 @@ export function Missions() {
         ))}
       </div>
       <p className="mt-8 text-center text-sm text-mute">
-        Reserving costs nothing. A mission advisor will contact you within two working days to confirm medical screening and a deposit.
+        Reserving costs nothing. A mission advisor will contact you within two working days to confirm medical screening
+        and a deposit.
       </p>
     </section>
   )

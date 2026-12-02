@@ -56,7 +56,12 @@ export function Faq() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="group flex w-full items-center justify-between gap-6 py-6 text-left md:py-7"
                   >
-                    <span className={cn('text-lg font-medium tracking-tight transition-colors md:text-xl', isOpen ? 'text-fg' : 'text-fg-2 group-hover:text-fg')}>
+                    <span
+                      className={cn(
+                        'text-lg font-medium tracking-tight transition-colors md:text-xl',
+                        isOpen ? 'text-fg' : 'text-fg-2 group-hover:text-fg',
+                      )}
+                    >
                       {f.q}
                     </span>
                     <span
@@ -67,7 +72,12 @@ export function Faq() {
                       )}
                     >
                       <span className="absolute h-px w-3 bg-fg" />
-                      <span className={cn('absolute h-3 w-px bg-fg transition-transform duration-300', isOpen && 'scale-y-0')} />
+                      <span
+                        className={cn(
+                          'absolute h-3 w-px bg-fg transition-transform duration-300',
+                          isOpen && 'scale-y-0',
+                        )}
+                      />
                     </span>
                   </button>
                 </h3>
@@ -83,7 +93,7 @@ export function Faq() {
                       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-7 pr-12 leading-relaxed text-fg-2 text-pretty">{f.a}</p>
+                      <p className="max-w-2xl pr-12 pb-7 leading-relaxed text-pretty text-fg-2">{f.a}</p>
                     </m.div>
                   )}
                 </AnimatePresence>

@@ -208,7 +208,11 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   console.error('[api]', err)
   sendError(
     res,
-    new HttpError(status, status === 409 ? 'conflict' : 'internal', 'Something went wrong on our side. Please try again.'),
+    new HttpError(
+      status,
+      status === 409 ? 'conflict' : 'internal',
+      'Something went wrong on our side. Please try again.',
+    ),
   )
 }
 app.use(errorHandler)

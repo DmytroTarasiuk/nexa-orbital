@@ -85,8 +85,13 @@ const fmtMet = (s: number) => {
 function useStars(count: number) {
   return useMemo(() => {
     let seed = 7
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
-    return Array.from({ length: count }, () => ({ x: rnd() * 1000, y: rnd() * 520, r: 0.4 + rnd() * 1.1, o: 0.2 + rnd() * 0.6 }))
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    return Array.from({ length: count }, () => ({
+      x: rnd() * 1000,
+      y: rnd() * 520,
+      r: 0.4 + rnd() * 1.1,
+      o: 0.2 + rnd() * 0.6,
+    }))
   }, [count])
 }
 
@@ -111,7 +116,10 @@ function Stage({ u, chapter }: { u: MotionValue<number>; chapter: number }) {
     const behind = toXY(polar(Math.max(0, v - 0.004)))
     const angle = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI
     trail.current?.setAttribute('d', pathTo(v))
-    craft.current?.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${angle.toFixed(2)})`)
+    craft.current?.setAttribute(
+      'transform',
+      `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${angle.toFixed(2)})`,
+    )
     plume.current?.setAttribute('opacity', String(v < 0.34 ? 1 - smooth(clamp01((v - 0.28) / 0.06)) : 0))
     const heat = clamp01(1 - Math.abs(v - 0.82) / 0.1)
     plasma.current?.setAttribute('opacity', heat.toFixed(3))
@@ -161,10 +169,32 @@ function Stage({ u, chapter }: { u: MotionValue<number>; chapter: number }) {
         ))}
 
         {/* Atmosphere and planet. */}
-        <circle cx={CX} cy={CY} r={R_EARTH + 14} fill="none" stroke="#5b8fff" strokeOpacity="0.25" strokeWidth="28" filter="url(#j-blur)" />
-        <circle cx={CX} cy={CY} r={R_EARTH} fill="url(#j-earth)" stroke="#9cc2ff" strokeOpacity="0.55" strokeWidth="1.2" />
+        <circle
+          cx={CX}
+          cy={CY}
+          r={R_EARTH + 14}
+          fill="none"
+          stroke="#5b8fff"
+          strokeOpacity="0.25"
+          strokeWidth="28"
+          filter="url(#j-blur)"
+        />
+        <circle
+          cx={CX}
+          cy={CY}
+          r={R_EARTH}
+          fill="url(#j-earth)"
+          stroke="#9cc2ff"
+          strokeOpacity="0.55"
+          strokeWidth="1.2"
+        />
         <circle cx={CX} cy={CY} r={karman} fill="none" stroke="#9cc2ff" strokeOpacity="0.18" strokeDasharray="2 6" />
-        <text x={CX - 300} y={CY - karman - 8} className="fill-mute font-mono text-[11px] tracking-[0.14em]" transform={`rotate(-12 ${CX - 300} ${CY - karman})`}>
+        <text
+          x={CX - 300}
+          y={CY - karman - 8}
+          className="fill-mute font-mono text-[11px] tracking-[0.14em]"
+          transform={`rotate(-12 ${CX - 300} ${CY - karman})`}
+        >
           KÁRMÁN LINE · 100 KM
         </text>
 
@@ -185,7 +215,12 @@ function Stage({ u, chapter }: { u: MotionValue<number>; chapter: number }) {
 
         {/* Station */}
         <g transform={`translate(${station.x} ${station.y}) rotate(${STATION_DEG})`}>
-          <circle r="44" fill="url(#j-glow)" className="transition-opacity duration-700" opacity={chapter === 2 ? 0.35 : 0} />
+          <circle
+            r="44"
+            fill="url(#j-glow)"
+            className="transition-opacity duration-700"
+            opacity={chapter === 2 ? 0.35 : 0}
+          />
           <rect x="-26" y="-1" width="52" height="2" fill="#b9bac2" />
           <rect x="-24" y="-13" width="9" height="11" fill="#2b3d66" stroke="#7fb2ff" strokeWidth="0.6" />
           <rect x="-24" y="2" width="9" height="11" fill="#2b3d66" stroke="#7fb2ff" strokeWidth="0.6" />
@@ -216,18 +251,24 @@ function Stage({ u, chapter }: { u: MotionValue<number>; chapter: number }) {
       </svg>
 
       {/* Live readout */}
-      <dl className="absolute right-5 top-20 grid gap-1.5 rounded-xl border border-line bg-ink/60 px-4 py-3 font-mono text-[0.6875rem] uppercase tracking-[0.12em] backdrop-blur md:right-10 md:top-24">
+      <dl className="absolute top-20 right-5 grid gap-1.5 rounded-xl border border-line bg-ink/60 px-4 py-3 font-mono text-[0.6875rem] tracking-[0.12em] uppercase backdrop-blur md:top-24 md:right-10">
         <div className="flex justify-between gap-6">
           <dt className="text-mute">MET</dt>
-          <dd ref={met} className="tabular-nums">T+ 00:00:00</dd>
+          <dd ref={met} className="tabular-nums">
+            T+ 00:00:00
+          </dd>
         </div>
         <div className="flex justify-between gap-6">
           <dt className="text-mute">Alt</dt>
-          <dd ref={alt} className="tabular-nums">000 km</dd>
+          <dd ref={alt} className="tabular-nums">
+            000 km
+          </dd>
         </div>
         <div className="flex justify-between gap-6">
           <dt className="text-mute">Vel</dt>
-          <dd ref={vel} className="tabular-nums">0.00 km/s</dd>
+          <dd ref={vel} className="tabular-nums">
+            0.00 km/s
+          </dd>
         </div>
       </dl>
     </div>
@@ -284,8 +325,12 @@ export function Journey() {
                     onClick={() => jumpTo(i)}
                     aria-current={i === chapter ? 'step' : undefined}
                     className={cn(
-                      'w-full border-t pt-2.5 text-left font-mono text-[0.6875rem] uppercase tracking-[0.14em] transition-colors duration-500',
-                      i === chapter ? 'border-flare text-fg' : i < chapter ? 'border-fg-2/50 text-fg-2' : 'border-line-2 text-mute',
+                      'w-full border-t pt-2.5 text-left font-mono text-[0.6875rem] tracking-[0.14em] uppercase transition-colors duration-500',
+                      i === chapter
+                        ? 'border-flare text-fg'
+                        : i < chapter
+                          ? 'border-fg-2/50 text-fg-2'
+                          : 'border-line-2 text-mute',
                     )}
                   >
                     <span className="mr-1.5 text-mute">0{i + 1}</span>
@@ -307,7 +352,9 @@ export function Journey() {
                   <h3 className="text-[clamp(1.75rem,1.1rem+2.4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.03em] text-balance">
                     {active.title}
                   </h3>
-                  <p className="mt-4 text-[0.95rem] leading-relaxed text-fg-2 text-pretty md:mt-5 md:text-base">{active.body}</p>
+                  <p className="mt-4 text-[0.95rem] leading-relaxed text-pretty text-fg-2 md:mt-5 md:text-base">
+                    {active.body}
+                  </p>
                   <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5 md:mt-8">
                     {active.stats.map((s) => (
                       <div key={s.k}>

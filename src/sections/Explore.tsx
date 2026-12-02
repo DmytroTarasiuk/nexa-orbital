@@ -39,36 +39,36 @@ function TelemetryPanel({ subscribe }: { subscribe: (fn: (t: Telemetry) => void)
   const [telemetry, setTelemetry] = useState<Telemetry | null>(null)
   useEffect(() => subscribe(setTelemetry), [subscribe])
   return (
-          <div className="pointer-events-none absolute left-4 top-4 w-[min(17rem,calc(100%-2rem))] rounded-2xl border border-line bg-ink/70 p-4 backdrop-blur-md md:left-6 md:top-6 md:p-5">
-            <p className="eyebrow flex items-center gap-2">
-              <span className={cn('size-1.5 rounded-full', telemetry?.sunlit ? 'bg-flare-2' : 'bg-ion')} />
-              Live position · simulated
-            </p>
-            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 font-mono text-xs tabular-nums">
-              <div>
-                <dt className="text-mute">LAT</dt>
-                <dd className="mt-0.5">{telemetry ? fmtCoord(telemetry.lat, 'N', 'S') : '—'}</dd>
-              </div>
-              <div>
-                <dt className="text-mute">LON</dt>
-                <dd className="mt-0.5">{telemetry ? fmtCoord(telemetry.lon, 'E', 'W') : '—'}</dd>
-              </div>
-              <div>
-                <dt className="text-mute">BELOW</dt>
-                <dd className="mt-0.5">{telemetry ? (telemetry.overLand ? 'Land' : 'Ocean') : '—'}</dd>
-              </div>
-              <div>
-                <dt className="text-mute">LIGHT</dt>
-                <dd className="mt-0.5">{telemetry ? (telemetry.sunlit ? 'Daylight' : 'Night pass') : '—'}</dd>
-              </div>
-              <div className="col-span-2">
-                <dt className="text-mute">SIM TIME</dt>
-                <dd className="mt-0.5">
-                  {telemetry ? new Date(telemetry.simTime * 1000).toISOString().replace('T', ' ').slice(0, 19) + ' UTC' : '—'}
-                </dd>
-              </div>
-            </dl>
-          </div>
+    <div className="pointer-events-none absolute top-4 left-4 w-[min(17rem,calc(100%-2rem))] rounded-2xl border border-line bg-ink/70 p-4 backdrop-blur-md md:top-6 md:left-6 md:p-5">
+      <p className="eyebrow flex items-center gap-2">
+        <span className={cn('size-1.5 rounded-full', telemetry?.sunlit ? 'bg-flare-2' : 'bg-ion')} />
+        Live position · simulated
+      </p>
+      <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 font-mono text-xs tabular-nums">
+        <div>
+          <dt className="text-mute">LAT</dt>
+          <dd className="mt-0.5">{telemetry ? fmtCoord(telemetry.lat, 'N', 'S') : '—'}</dd>
+        </div>
+        <div>
+          <dt className="text-mute">LON</dt>
+          <dd className="mt-0.5">{telemetry ? fmtCoord(telemetry.lon, 'E', 'W') : '—'}</dd>
+        </div>
+        <div>
+          <dt className="text-mute">BELOW</dt>
+          <dd className="mt-0.5">{telemetry ? (telemetry.overLand ? 'Land' : 'Ocean') : '—'}</dd>
+        </div>
+        <div>
+          <dt className="text-mute">LIGHT</dt>
+          <dd className="mt-0.5">{telemetry ? (telemetry.sunlit ? 'Daylight' : 'Night pass') : '—'}</dd>
+        </div>
+        <div className="col-span-2">
+          <dt className="text-mute">SIM TIME</dt>
+          <dd className="mt-0.5">
+            {telemetry ? new Date(telemetry.simTime * 1000).toISOString().replace('T', ' ').slice(0, 19) + ' UTC' : '—'}
+          </dd>
+        </div>
+      </dl>
+    </div>
   )
 }
 
@@ -77,7 +77,10 @@ export function Explore() {
   const section = useRef<HTMLElement>(null)
   const near = useInView(section, { rootMargin: '600px 0px' })
   const visible = useInView(section, { once: false })
-  const [speed, setSpeed] = useState(reduced ? 1 : 120)
+  const [chosenSpeed, setSpeed] = useState(120)
+  // Reduced motion: real-time by default, so the station barely drifts unless the visitor asks.
+  const [speedTouched, setSpeedTouched] = useState(false)
+  const speed = reduced && !speedTouched ? 1 : chosenSpeed
   const [follow, setFollow] = useState(false)
   const [coarse, setCoarse] = useState(false)
   const [touchActive, setTouchActive] = useState(false)
@@ -89,10 +92,6 @@ export function Explore() {
     mq.addEventListener('change', sync)
     return () => mq.removeEventListener('change', sync)
   }, [])
-
-  useEffect(() => {
-    if (reduced) setSpeed(1)
-  }, [reduced])
 
   // Telemetry arrives several times a second. Route it straight to the panel so the
   // canvas subtree never re-renders because of it.
@@ -106,7 +105,12 @@ export function Explore() {
   const interactive = !coarse || touchActive
 
   return (
-    <section id="explore" ref={section} aria-labelledby="explore-title" className="relative overflow-hidden border-y border-line bg-ink-1 py-28 md:py-36">
+    <section
+      id="explore"
+      ref={section}
+      aria-labelledby="explore-title"
+      className="relative overflow-hidden border-y border-line bg-ink-1 py-28 md:py-36"
+    >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <SectionHeading
           index="03"
@@ -123,9 +127,16 @@ export function Explore() {
       <div className="relative mx-auto mt-12 max-w-[1440px] px-5 md:mt-16 md:px-10">
         <div className="relative h-[min(78svh,760px)] min-h-[460px] overflow-hidden rounded-3xl border border-line bg-[radial-gradient(80%_70%_at_50%_45%,#0d1730,var(--color-ink)_70%)]">
           {near ? (
-            <WebGLBoundary fallback={<Poster note="Your browser could not start WebGL, so here is a still image instead." />}>
+            <WebGLBoundary
+              fallback={<Poster note="Your browser could not start WebGL, so here is a still image instead." />}
+            >
               <Suspense fallback={<Poster />}>
-                <m.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}>
+                <m.div
+                  className="absolute inset-0"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 1.2 }}
+                >
                   <GlobeScene
                     active={visible}
                     speed={speed}
@@ -146,21 +157,32 @@ export function Explore() {
 
           {/* Controls */}
           <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 md:inset-x-6 md:bottom-6">
-            <div role="radiogroup" aria-label="Simulation speed" className="flex rounded-full border border-line bg-ink/70 p-1 backdrop-blur-md">
+            <div
+              role="radiogroup"
+              aria-label="Simulation speed"
+              className="flex rounded-full border border-line bg-ink/70 p-1 backdrop-blur-md"
+            >
               {SPEEDS.map((s) => (
                 <button
                   key={s.value}
                   type="button"
                   role="radio"
                   aria-checked={speed === s.value}
-                  onClick={() => setSpeed(s.value)}
+                  onClick={() => {
+                    setSpeed(s.value)
+                    setSpeedTouched(true)
+                  }}
                   className={cn(
-                    'relative rounded-full px-3.5 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] transition-colors',
+                    'relative rounded-full px-3.5 py-1.5 font-mono text-[0.6875rem] tracking-[0.12em] uppercase transition-colors',
                     speed === s.value ? 'text-ink' : 'text-fg-2 hover:text-fg',
                   )}
                 >
                   {speed === s.value && (
-                    <m.span layoutId="speed-pill" className="absolute inset-0 rounded-full bg-fg" transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }} />
+                    <m.span
+                      layoutId="speed-pill"
+                      className="absolute inset-0 rounded-full bg-fg"
+                      transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }}
+                    />
                   )}
                   <span className="relative">{s.label}</span>
                 </button>

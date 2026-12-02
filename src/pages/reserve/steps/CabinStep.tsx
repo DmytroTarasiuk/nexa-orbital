@@ -54,11 +54,15 @@ export function CabinStep({ tier, seatsLeft }: { tier: TierId; seatsLeft: number
               >
                 <input type="radio" value={c.id} disabled={!available} className="sr-only" {...field} />
                 <div className="relative aspect-[5/4] overflow-hidden bg-[#0b0d14]">
-                  <WindowView {...ART[c.id]} seed={i + 2} className="size-full transition-transform duration-700 group-hover:scale-105" />
+                  <WindowView
+                    {...ART[c.id]}
+                    seed={i + 2}
+                    className="size-full transition-transform duration-700 group-hover:scale-105"
+                  />
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute right-3 top-3 grid size-5 place-items-center rounded-full border backdrop-blur transition-colors',
+                      'absolute top-3 right-3 grid size-5 place-items-center rounded-full border backdrop-blur transition-colors',
                       checked ? 'border-flare bg-flare' : 'border-white/30 bg-ink/40',
                     )}
                   >
@@ -74,7 +78,9 @@ export function CabinStep({ tier, seatsLeft }: { tier: TierId; seatsLeft: number
                     {!available ? (
                       <span className="text-mute">Not offered on {tierById(tier).name}</span>
                     ) : c.supplement ? (
-                      <>+{formatUsdCompact(c.supplement)} <span className="text-mute">/ guest</span></>
+                      <>
+                        +{formatUsdCompact(c.supplement)} <span className="text-mute">/ guest</span>
+                      </>
                     ) : (
                       <span className="text-aurora">Included</span>
                     )}
@@ -94,7 +100,9 @@ export function CabinStep({ tier, seatsLeft }: { tier: TierId; seatsLeft: number
             <p className="font-medium">Travelling party</p>
             <p className="mt-0.5 text-sm text-mute">
               {cabin ? `${cabinById(cabin).name} sleeps up to ${cabinById(cabin).sleeps}.` : 'Choose a cabin first.'}
-              {seatsLeft !== undefined && seatsLeft < 3 && ` ${seatsLeft} seat${seatsLeft === 1 ? '' : 's'} left on this date.`}
+              {seatsLeft !== undefined &&
+                seatsLeft < 3 &&
+                ` ${seatsLeft} seat${seatsLeft === 1 ? '' : 's'} left on this date.`}
             </p>
           </div>
           <div className="flex items-center gap-1 rounded-full border border-line p-1">

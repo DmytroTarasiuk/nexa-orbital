@@ -174,10 +174,13 @@ function LandDots({ mask, sun }: { mask: LandMask; sun: React.RefObject<THREE.Ve
     [gl, mobile],
   )
 
-  useEffect(() => () => {
-    geometry.dispose()
-    material.dispose()
-  }, [geometry, material])
+  useEffect(
+    () => () => {
+      geometry.dispose()
+      material.dispose()
+    },
+    [geometry, material],
+  )
 
   useFrame(({ clock }) => {
     material.uniforms.uSun.value.copy(sun.current)
@@ -275,7 +278,7 @@ function Hotspot({ lat, lon, label }: { lat: number; lon: number; label: string 
         <meshBasicMaterial color="#ff8a4c" />
       </mesh>
       <Html ref={ref} center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
-        <div className="translate-x-[calc(50%+10px)] whitespace-nowrap rounded-full border border-white/10 bg-[#05060a]/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#eeece7] backdrop-blur">
+        <div className="translate-x-[calc(50%+10px)] rounded-full border border-white/10 bg-[#05060a]/70 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-[#eeece7] uppercase backdrop-blur">
           {label}
         </div>
       </Html>
@@ -285,7 +288,15 @@ function Hotspot({ lat, lon, label }: { lat: number; lon: number; label: string 
 
 /* ---------- Scene ---------- */
 
-function World({ mask, speed, follow, interactive, reduced, onFollowChange, onTelemetry }: Omit<GlobeProps, 'active'> & { mask: LandMask }) {
+function World({
+  mask,
+  speed,
+  follow,
+  interactive,
+  reduced,
+  onFollowChange,
+  onTelemetry,
+}: Omit<GlobeProps, 'active'> & { mask: LandMask }) {
   const earth = useRef<THREE.Group>(null)
   const station = useRef<THREE.Group>(null)
   const controls = useRef<OrbitControlsImpl>(null)
@@ -302,7 +313,8 @@ function World({ mask, speed, follow, interactive, reduced, onFollowChange, onTe
 
   const orbitLine = useMemo(() => {
     const pts: THREE.Vector3[] = []
-    for (let i = 0; i <= 256; i++) pts.push(new THREE.Vector3(...stationInertial((i / 256) * ORBIT_PERIOD_S)).multiplyScalar(ORBIT_R))
+    for (let i = 0; i <= 256; i++)
+      pts.push(new THREE.Vector3(...stationInertial((i / 256) * ORBIT_PERIOD_S)).multiplyScalar(ORBIT_R))
     return new THREE.BufferGeometry().setFromPoints(pts)
   }, [])
 
@@ -318,10 +330,19 @@ function World({ mask, speed, follow, interactive, reduced, onFollowChange, onTe
   const lines = useMemo(() => {
     const orbit = new THREE.LineLoop(
       orbitLine,
-      new THREE.LineDashedMaterial({ color: '#eeece7', transparent: true, opacity: 0.28, dashSize: 0.02, gapSize: 0.02 }),
+      new THREE.LineDashedMaterial({
+        color: '#eeece7',
+        transparent: true,
+        opacity: 0.28,
+        dashSize: 0.02,
+        gapSize: 0.02,
+      }),
     )
     orbit.computeLineDistances()
-    const ground = new THREE.Line(track, new THREE.LineBasicMaterial({ color: '#ff8a4c', transparent: true, opacity: 0.75 }))
+    const ground = new THREE.Line(
+      track,
+      new THREE.LineBasicMaterial({ color: '#ff8a4c', transparent: true, opacity: 0.75 }),
+    )
     ground.frustumCulled = false
     return { orbit, ground }
   }, [orbitLine, track])
@@ -405,7 +426,9 @@ function World({ mask, speed, follow, interactive, reduced, onFollowChange, onTe
           <meshBasicMaterial color="#ffc48a" transparent opacity={0.18} depthWrite={false} />
         </mesh>
         <Html center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
-          <div className="-translate-y-6 whitespace-nowrap font-mono text-[10px] font-medium tracking-[0.24em] text-[#ffc48a]">NEXA</div>
+          <div className="-translate-y-6 font-mono text-[10px] font-medium tracking-[0.24em] whitespace-nowrap text-[#ffc48a]">
+            NEXA
+          </div>
         </Html>
       </group>
 

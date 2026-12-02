@@ -3,10 +3,36 @@ import { Reveal } from './Reveal'
 import { LogoMark } from './Logo'
 
 const COLUMNS = [
-  { title: 'Explore', links: [['Journey', '#journey'], ['Station', '#station'], ['Live orbit', '#explore'], ['Missions', '#missions']] },
-  { title: 'Company', links: [['About', '#'], ['Safety', '#faq'], ['Careers', '#'], ['Press', '#']] },
-  { title: 'Contact', links: [['Mission advisors', '#'], ['Partners', '#'], ['Privacy', '#'], ['Terms', '#']] },
+  {
+    title: 'Explore',
+    links: [
+      ['Journey', '#journey'],
+      ['Station', '#station'],
+      ['Live orbit', '#explore'],
+      ['Missions', '#missions'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['About', '#'],
+      ['Safety', '#faq'],
+      ['Careers', '#'],
+      ['Press', '#'],
+    ],
+  },
+  {
+    title: 'Contact',
+    links: [
+      ['Mission advisors', '#'],
+      ['Partners', '#'],
+      ['Privacy', '#'],
+      ['Terms', '#'],
+    ],
+  },
 ] as const
+
+const YEAR = new Date().getFullYear()
 
 export function Footer({ cta = true }: { cta?: boolean }) {
   return (
@@ -15,7 +41,7 @@ export function Footer({ cta = true }: { cta?: boolean }) {
         <div className="relative mx-auto max-w-[1440px] px-5 pt-28 pb-20 text-center md:px-10 md:pt-40 md:pb-28">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-full h-[60vw] w-[120vw] -translate-x-1/2 -translate-y-1/3 rounded-[50%] bg-[radial-gradient(closest-side,rgb(255_138_76/.14),transparent)] blur-3xl"
+            className="pointer-events-none absolute top-full left-1/2 h-[60vw] w-[120vw] -translate-x-1/2 -translate-y-1/3 rounded-[50%] bg-[radial-gradient(closest-side,rgb(255_138_76/.14),transparent)] blur-3xl"
           />
           <Reveal>
             <p className="eyebrow">Next departure · 2 March 2027</p>
@@ -57,13 +83,13 @@ export function Footer({ cta = true }: { cta?: boolean }) {
         ))}
       </div>
 
-      <div aria-hidden="true" className="relative select-none overflow-hidden">
+      <div aria-hidden="true" className="relative overflow-hidden select-none">
         <p className="translate-y-[18%] text-center text-[27vw] leading-none font-semibold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/.09)]">
           NEXA
         </p>
       </div>
-      <div className="relative mx-auto flex max-w-[1440px] flex-col justify-between gap-2 border-t border-line px-5 py-6 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-mute sm:flex-row md:px-10">
-        <span>© {new Date().getFullYear()} NEXA Orbital</span>
+      <div className="relative mx-auto flex max-w-[1440px] flex-col justify-between gap-2 border-t border-line px-5 py-6 font-mono text-[0.6875rem] tracking-[0.12em] text-mute uppercase sm:flex-row md:px-10">
+        <span>© {YEAR} NEXA Orbital</span>
         <span>Built at 408 km · 51.6° inclination</span>
       </div>
     </footer>

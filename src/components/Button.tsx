@@ -30,7 +30,14 @@ function Arrow() {
       aria-hidden="true"
       className="size-3.5 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-0.5"
     >
-      <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M3 8h9.5M8.5 4l4 4-4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }

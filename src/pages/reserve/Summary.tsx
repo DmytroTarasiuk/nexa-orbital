@@ -21,7 +21,7 @@ export function Summary({ tier: tierId, mission, cabin: cabinId, guests }: Props
       <div className="relative h-40 overflow-hidden">
         <WindowView scene="sunrise" seed={9} className="absolute inset-0 size-full" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-1 to-transparent" />
-        <p className="absolute bottom-4 left-5 eyebrow !text-fg-2">Your mission</p>
+        <p className="eyebrow absolute bottom-4 left-5 !text-fg-2">Your mission</p>
       </div>
       <dl className="divide-y divide-line px-5 pb-2 text-sm">
         <div className="flex justify-between gap-4 py-3.5">
@@ -32,7 +32,9 @@ export function Summary({ tier: tierId, mission, cabin: cabinId, guests }: Props
         </div>
         <div className="flex justify-between gap-4 py-3.5">
           <dt className="text-mute">Launch</dt>
-          <dd className="tabular-nums">{mission ? formatDay(mission.departsAt) : <span className="text-mute">Not chosen</span>}</dd>
+          <dd className="tabular-nums">
+            {mission ? formatDay(mission.departsAt) : <span className="text-mute">Not chosen</span>}
+          </dd>
         </div>
         <div className="flex justify-between gap-4 py-3.5">
           <dt className="text-mute">Cabin</dt>

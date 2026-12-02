@@ -65,7 +65,11 @@ export function Success({ result, firstName }: { result: ReservationResult; firs
         </m.svg>
       </div>
 
-      <h1 tabIndex={-1} id="success-title" className="mt-8 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.02] font-medium tracking-[-0.035em] outline-none">
+      <h1
+        tabIndex={-1}
+        id="success-title"
+        className="mt-8 text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] leading-[1.02] font-medium tracking-[-0.035em] outline-none"
+      >
         You're on the manifest{firstName ? `, ${firstName}` : ''}.
       </h1>
       <p className="mx-auto mt-4 max-w-md text-fg-2">
@@ -107,7 +111,9 @@ export function Success({ result, firstName }: { result: ReservationResult; firs
       <ol className="mx-auto mt-12 max-w-md space-y-0 text-left">
         {NEXT.map((n, i) => (
           <li key={n.t} className="relative grid grid-cols-[2rem_1fr] gap-3 pb-7 last:pb-0">
-            {i < NEXT.length - 1 && <span aria-hidden="true" className="absolute left-[0.6875rem] top-7 bottom-1 w-px bg-line-2" />}
+            {i < NEXT.length - 1 && (
+              <span aria-hidden="true" className="absolute top-7 bottom-1 left-[0.6875rem] w-px bg-line-2" />
+            )}
             <span className="mt-1 grid size-6 place-items-center rounded-full border border-line-2 font-mono text-[0.625rem] text-fg-2">
               {i + 1}
             </span>

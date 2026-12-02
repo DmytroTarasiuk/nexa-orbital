@@ -64,11 +64,20 @@ export function MissionStep({ tier, onTierChange, missions }: Props) {
                 )}
               >
                 {active && (
-                  <m.span layoutId="tier-pill" className="absolute inset-0 rounded-xl bg-fg" transition={{ type: 'spring', bounce: 0.12, duration: 0.5 }} />
+                  <m.span
+                    layoutId="tier-pill"
+                    className="absolute inset-0 rounded-xl bg-fg"
+                    transition={{ type: 'spring', bounce: 0.12, duration: 0.5 }}
+                  />
                 )}
                 <span className="relative block text-sm font-medium md:text-base">{t.name}</span>
-                <span className={cn('relative mt-0.5 block font-mono text-[0.625rem] uppercase tracking-[0.1em]', active ? 'text-ink/60' : 'text-mute')}>
-                  {t.days} days · {formatUsdCompact(t.price)}
+                <span
+                  className={cn(
+                    'relative mt-0.5 block font-mono text-[0.625rem] tracking-[0.1em] uppercase',
+                    active ? 'text-ink/60' : 'text-mute',
+                  )}
+                >
+                  {t.days} days<span className="hidden sm:inline"> · {formatUsdCompact(t.price)}</span>
                 </span>
               </button>
             )
@@ -93,65 +102,73 @@ export function MissionStep({ tier, onTierChange, missions }: Props) {
         {missions.status === 'loading' && !missions.missions && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-busy="true" aria-label="Loading departures">
             {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="h-[7.5rem] animate-pulse rounded-2xl bg-white/[0.04]" style={{ animationDelay: `${i * 80}ms` }} />
+              <div
+                key={i}
+                className="h-[7.5rem] animate-pulse rounded-2xl bg-white/[0.04]"
+                style={{ animationDelay: `${i * 80}ms` }}
+              />
             ))}
           </div>
         )}
 
         {missions.missions && departures.length === 0 && (
-          <p className="rounded-2xl border border-line p-6 text-fg-2">No upcoming departures for this mission. Try another tier.</p>
+          <p className="rounded-2xl border border-line p-6 text-fg-2">
+            No upcoming departures for this mission. Try another tier.
+          </p>
         )}
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {visible.map((mission) => {
-              const soldOut = mission.seatsLeft === 0
-              const checked = selected === mission.id
-              return (
-                <label
-                  key={mission.id}
-                  className={cn(
-                    'group relative flex min-h-[7.5rem] flex-col justify-between rounded-2xl border p-4 transition-[border-color,background-color,box-shadow] duration-200',
-                    soldOut
-                      ? 'cursor-not-allowed border-line opacity-45'
-                      : checked
-                        ? 'border-flare/70 bg-flare/[0.07] shadow-[0_0_0_4px_rgb(255_138_76/.1)]'
-                        : 'border-line hover:border-line-2 hover:bg-white/[0.03]',
-                    'has-[:focus-visible]:shadow-[0_0_0_2px_var(--color-flare)]',
-                  )}
-                >
-                  <input type="radio" value={mission.id} disabled={soldOut} className="sr-only" {...field} />
-                  <span className="flex items-start justify-between">
-                    <span>
-                      <span className="block text-3xl font-medium tracking-tight tabular-nums">{dayOfMonth(mission.departsAt)}</span>
-                      <span className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-mute">
-                    {formatWeekday(mission.departsAt)} · {formatDay(mission.departsAt).replace(/^\d+ /, '')}
-                  </span>
+            const soldOut = mission.seatsLeft === 0
+            const checked = selected === mission.id
+            return (
+              <label
+                key={mission.id}
+                className={cn(
+                  'group relative flex min-h-[7.5rem] flex-col justify-between rounded-2xl border p-4 transition-[border-color,background-color,box-shadow] duration-200',
+                  soldOut
+                    ? 'cursor-not-allowed border-line opacity-45'
+                    : checked
+                      ? 'border-flare/70 bg-flare/[0.07] shadow-[0_0_0_4px_rgb(255_138_76/.1)]'
+                      : 'border-line hover:border-line-2 hover:bg-white/[0.03]',
+                  'has-[:focus-visible]:shadow-[0_0_0_2px_var(--color-flare)]',
+                )}
+              >
+                <input type="radio" value={mission.id} disabled={soldOut} className="sr-only" {...field} />
+                <span className="flex items-start justify-between">
+                  <span>
+                    <span className="block text-3xl font-medium tracking-tight tabular-nums">
+                      {dayOfMonth(mission.departsAt)}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'grid size-5 place-items-center rounded-full border transition-colors',
-                        checked ? 'border-flare bg-flare' : 'border-line-2',
-                      )}
-                    >
-                      {checked && <span className="size-1.5 rounded-full bg-ink" />}
+                    <span className="font-mono text-[0.625rem] tracking-[0.12em] text-mute uppercase">
+                      {formatWeekday(mission.departsAt)} · {formatDay(mission.departsAt).replace(/^\d+ /, '')}
                     </span>
                   </span>
-                  <span className="mt-3 flex items-center justify-between gap-2 text-xs">
-                    <span className="text-mute">Back {formatDay(mission.returnsAt).replace(/ \d{4}$/, '')}</span>
-                    {soldOut ? (
-                      <span className="font-mono uppercase tracking-[0.1em] text-mute">Sold out</span>
-                    ) : (
-                      <span className="flex items-center gap-2">
-                        <SeatDots left={mission.seatsLeft} capacity={mission.capacity} />
-                        <span className="sr-only">
-                          {mission.seatsLeft} of {mission.capacity} seats left
-                        </span>
-                      </span>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'grid size-5 place-items-center rounded-full border transition-colors',
+                      checked ? 'border-flare bg-flare' : 'border-line-2',
                     )}
+                  >
+                    {checked && <span className="size-1.5 rounded-full bg-ink" />}
                   </span>
-                </label>
-              )
+                </span>
+                <span className="mt-3 flex items-center justify-between gap-2 text-xs">
+                  <span className="text-mute">Back {formatDay(mission.returnsAt).replace(/ \d{4}$/, '')}</span>
+                  {soldOut ? (
+                    <span className="font-mono tracking-[0.1em] text-mute uppercase">Sold out</span>
+                  ) : (
+                    <span className="flex items-center gap-2">
+                      <SeatDots left={mission.seatsLeft} capacity={mission.capacity} />
+                      <span className="sr-only">
+                        {mission.seatsLeft} of {mission.capacity} seats left
+                      </span>
+                    </span>
+                  )}
+                </span>
+              </label>
+            )
           })}
         </div>
         {visible.length < departures.length && (

@@ -14,7 +14,12 @@ export function useReveal(delay = 0, y = 24) {
 }
 
 /** Fades and lifts its children into place the first time they scroll into view. */
-export function Reveal({ delay = 0, y = 24, children, ...rest }: { delay?: number; y?: number } & HTMLMotionProps<'div'>) {
+export function Reveal({
+  delay = 0,
+  y = 24,
+  children,
+  ...rest
+}: { delay?: number; y?: number } & HTMLMotionProps<'div'>) {
   return (
     <m.div {...useReveal(delay, y)} {...rest}>
       {children}

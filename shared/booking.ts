@@ -28,12 +28,7 @@ const trimmed = (label: string, max: number) =>
 export const guestSchema = z.object({
   firstName: trimmed('First name', 60),
   lastName: trimmed('Last name', 60),
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .min(1, 'Email is required')
-    .pipe(z.email('Enter a valid email address')),
+  email: z.string().trim().toLowerCase().min(1, 'Email is required').pipe(z.email('Enter a valid email address')),
   phone: z
     .string()
     .trim()
@@ -70,4 +65,3 @@ export const reservationSchema = guestSchema
 
 export type ReservationInput = z.input<typeof reservationSchema>
 export type ReservationPayload = z.output<typeof reservationSchema>
-

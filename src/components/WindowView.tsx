@@ -5,7 +5,7 @@ export type Scene = 'sunrise' | 'aurora' | 'night' | 'storm' | 'day'
 export type Frame = 'port' | 'dome' | 'panorama' | 'none'
 
 function seeded(seed: number) {
-  return () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  return () => (seed = (seed * 16807) % 2147483647) / 2147483647
 }
 
 /**
@@ -59,7 +59,12 @@ export function WindowView({
           : ['#0f2244', '#08142b', '#04070f']
 
   return (
-    <svg viewBox="0 0 400 500" className={cn('block', className)} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <svg
+      viewBox="0 0 400 500"
+      className={cn('block', className)}
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+    >
       <defs>
         <radialGradient id={`${id}-earth`} cx="50%" cy="0%" r="75%">
           <stop offset="0%" stopColor={earth[0]} />
@@ -98,7 +103,16 @@ export function WindowView({
       ))}
 
       {/* Atmosphere glow then planet */}
-      <circle cx="200" cy="1120" r="872" fill="none" stroke="#6aa0ff" strokeWidth="14" opacity="0.5" filter={`url(#${id}-blur)`} />
+      <circle
+        cx="200"
+        cy="1120"
+        r="872"
+        fill="none"
+        stroke="#6aa0ff"
+        strokeWidth="14"
+        opacity="0.5"
+        filter={`url(#${id}-blur)`}
+      />
       <circle cx="200" cy="1120" r="860" fill={`url(#${id}-earth)`} />
       <circle cx="200" cy="1120" r="860" fill="none" stroke="#bcd6ff" strokeWidth="1.2" opacity="0.8" />
 
@@ -127,14 +141,29 @@ export function WindowView({
       {(scene === 'night' || scene === 'aurora') && (
         <g clipPath={`url(#${id}-earthclip)`}>
           {lights.map((l, i) => (
-            <circle key={i} cx={l.x} cy={l.y} r={l.s * 0.7} fill="#ffcf8a" opacity={l.o * (scene === 'aurora' ? 0.5 : 1)} />
+            <circle
+              key={i}
+              cx={l.x}
+              cy={l.y}
+              r={l.s * 0.7}
+              fill="#ffcf8a"
+              opacity={l.o * (scene === 'aurora' ? 0.5 : 1)}
+            />
           ))}
         </g>
       )}
 
       {scene === 'storm' && (
         <g clipPath={`url(#${id}-earthclip)`}>
-          <path d={spiral} fill="none" stroke="#e6eeff" strokeWidth="9" strokeLinecap="round" opacity="0.5" filter={`url(#${id}-soft)`} />
+          <path
+            d={spiral}
+            fill="none"
+            stroke="#e6eeff"
+            strokeWidth="9"
+            strokeLinecap="round"
+            opacity="0.5"
+            filter={`url(#${id}-soft)`}
+          />
           <path d={spiral} fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" opacity="0.35" />
           <circle cx="282" cy="430" r="14" fill="#cfe0ff" opacity="0.8" filter={`url(#${id}-blur)`} />
         </g>
@@ -142,8 +171,20 @@ export function WindowView({
 
       {scene === 'day' && (
         <g clipPath={`url(#${id}-earthclip)`} opacity="0.9">
-          <path d="M-10 330 C 60 300 120 340 190 320 S 320 290 410 330 L 410 360 C 300 340 230 380 150 360 S 30 350 -10 370 Z" fill="#eef4ff" opacity="0.55" filter={`url(#${id}-soft)`} />
-          <path d="M40 420 C 120 390 160 440 260 410 S 360 420 420 400" fill="none" stroke="#eef4ff" strokeWidth="10" opacity="0.4" filter={`url(#${id}-soft)`} />
+          <path
+            d="M-10 330 C 60 300 120 340 190 320 S 320 290 410 330 L 410 360 C 300 340 230 380 150 360 S 30 350 -10 370 Z"
+            fill="#eef4ff"
+            opacity="0.55"
+            filter={`url(#${id}-soft)`}
+          />
+          <path
+            d="M40 420 C 120 390 160 440 260 410 S 360 420 420 400"
+            fill="none"
+            stroke="#eef4ff"
+            strokeWidth="10"
+            opacity="0.4"
+            filter={`url(#${id}-soft)`}
+          />
           <path d="M120 470 C 170 440 230 470 290 450 L 300 520 L 110 520 Z" fill="#7a6a4a" opacity="0.55" />
         </g>
       )}
@@ -163,8 +204,18 @@ export function WindowView({
             fill="#0b0d14"
             fillRule="evenodd"
           />
-          <path d="M200 60 L330 120 L372 250 L330 380 L200 440 L70 380 L28 250 L70 120 Z" fill="none" stroke="#2a2f40" strokeWidth="10" />
-          <path d="M200 160 L265 190 L286 250 L265 310 L200 340 L135 310 L114 250 L135 190 Z" fill="none" stroke="#2a2f40" strokeWidth="6" />
+          <path
+            d="M200 60 L330 120 L372 250 L330 380 L200 440 L70 380 L28 250 L70 120 Z"
+            fill="none"
+            stroke="#2a2f40"
+            strokeWidth="10"
+          />
+          <path
+            d="M200 160 L265 190 L286 250 L265 310 L200 340 L135 310 L114 250 L135 190 Z"
+            fill="none"
+            stroke="#2a2f40"
+            strokeWidth="6"
+          />
           {[
             [200, 60, 200, 160],
             [330, 120, 265, 190],
@@ -181,7 +232,11 @@ export function WindowView({
       )}
       {frame === 'panorama' && (
         <>
-          <path d="M0 0H400V500H0Z M30 70 H370 Q 386 70 386 86 V 414 Q 386 430 370 430 H 30 Q 14 430 14 414 V 86 Q 14 70 30 70 Z" fill="#0b0d14" fillRule="evenodd" />
+          <path
+            d="M0 0H400V500H0Z M30 70 H370 Q 386 70 386 86 V 414 Q 386 430 370 430 H 30 Q 14 430 14 414 V 86 Q 14 70 30 70 Z"
+            fill="#0b0d14"
+            fillRule="evenodd"
+          />
           <rect x="14" y="70" width="372" height="360" rx="16" fill="none" stroke="#2a2f40" strokeWidth="8" />
           <line x1="138" y1="70" x2="138" y2="430" stroke="#2a2f40" strokeWidth="5" />
           <line x1="262" y1="70" x2="262" y2="430" stroke="#2a2f40" strokeWidth="5" />

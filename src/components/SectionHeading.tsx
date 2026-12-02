@@ -30,7 +30,7 @@ export function SectionHeading({
         </Reveal>
         {lede && (
           <Reveal delay={0.12}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg-2 text-pretty">{lede}</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-fg-2">{lede}</p>
           </Reveal>
         )}
       </div>

@@ -61,7 +61,9 @@ export function ReviewStep({ mission, goTo }: { mission: Mission | undefined; go
           <span className="text-2xl font-medium tabular-nums">{formatUsd(price.total)}</span>
         </div>
       )}
-      <p className="text-sm text-mute">Nothing is charged today. Your advisor confirms the final price after medical screening.</p>
+      <p className="text-sm text-mute">
+        Nothing is charged today. Your advisor confirms the final price after medical screening.
+      </p>
     </div>
   )
 }
