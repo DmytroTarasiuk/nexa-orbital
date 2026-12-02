@@ -146,10 +146,16 @@ const trimmed = (label: string, max: number) =>
 export const guestSchema = z.object({
   firstName: trimmed('First name', 60),
   lastName: trimmed('Last name', 60),
-  email: z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address')),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(1, 'Email is required')
+    .pipe(z.email('Enter a valid email address')),
   phone: z
     .string()
     .trim()
+    .min(1, 'Phone number is required')
     .regex(/^\+?[0-9 ()-]{7,20}$/, 'Use digits, spaces and an optional leading +'),
   country: trimmed('Country of residence', 56),
   birthDate: z
