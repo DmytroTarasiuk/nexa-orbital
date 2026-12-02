@@ -52,7 +52,7 @@ export function Nav() {
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-(--ease-out-expo)',
           scrolled ? 'border-b border-line bg-ink/70 backdrop-blur-xl' : 'border-b border-transparent',
-          hidden && !open && '-translate-y-full',
+          hidden && !open && '-translate-y-[calc(100%+2rem)]',
         )}
       >
         <nav
