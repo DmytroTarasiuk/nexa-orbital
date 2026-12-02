@@ -1,7 +1,9 @@
 import { Nav } from '../components/Nav'
 import { useSmoothScroll } from '../lib/useSmoothScroll'
 import { Hero } from '../sections/Hero'
+import { Explore } from '../sections/Explore'
 import { Journey } from '../sections/Journey'
+import { Station } from '../sections/Station'
 
 export function Landing() {
   useSmoothScroll()
@@ -14,6 +16,8 @@ export function Landing() {
       <main id="main">
         <Hero />
         <Journey />
+        <Station />
+        <Explore />
         <div className="h-screen" />
       </main>
     </>
