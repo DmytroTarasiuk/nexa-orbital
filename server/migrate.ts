@@ -1,6 +1,7 @@
 /**
  * Applies schema.sql and seeds the departure schedule.
  * Usage: DATABASE_URL=... npm run db:migrate
+ * Runs automatically in the Vercel build (`vercel-build`), so every deploy has an up-to-date schema.
  */
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -52,6 +53,11 @@ function buildSchedule() {
 }
 
 async function main() {
+  if (!process.env.DATABASE_URL) {
+    // First deploys run before a database is attached; don't fail the build for that.
+    console.warn('[migrate] DATABASE_URL is not set, skipping migration.')
+    return
+  }
   const pool = getPool()
   const sql = await readFile(fileURLToPath(new URL('./schema.sql', import.meta.url)), 'utf8')
   await pool.query(sql)
