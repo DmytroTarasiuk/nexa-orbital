@@ -1,4 +1,4 @@
-import { TIERS } from '../../shared/booking'
+import { TIERS } from '../../shared/catalog'
 import { ButtonLink } from '../components/Button'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'

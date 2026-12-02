@@ -1,4 +1,4 @@
-import { CABINS, type CabinId } from '../../shared/booking'
+import { CABINS, type CabinId } from '../../shared/catalog'
 import { m } from 'motion/react'
 import { Reveal, useReveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'

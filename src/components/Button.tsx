@@ -1,5 +1,5 @@
-import { Link, type LinkProps } from 'react-router-dom'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import { Link } from 'wouter'
 import { cn } from '../lib/cn'
 
 type Variant = 'primary' | 'ghost' | 'quiet'
@@ -57,10 +57,11 @@ export function ButtonLink({
   arrow,
   className,
   children,
+  to,
   ...rest
-}: Common & LinkProps) {
+}: Common & { to: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'children'>) {
   return (
-    <Link className={cn(base, variants[variant], sizes[size], className)} {...rest}>
+    <Link href={to} className={cn(base, variants[variant], sizes[size], className)} {...rest}>
       {children}
       {arrow && <Arrow />}
     </Link>

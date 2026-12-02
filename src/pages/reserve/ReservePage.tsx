@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { FormProvider, useForm, useWatch, type FieldErrors } from 'react-hook-form'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'wouter'
 import {
   cabinById,
   reservationSchema,
@@ -308,7 +308,7 @@ export default function ReservePage() {
                     ← Back
                   </Button>
                 ) : (
-                  <Link to="/" className="text-sm text-fg-2 transition-colors hover:text-fg">
+                  <Link href="/" className="text-sm text-fg-2 transition-colors hover:text-fg">
                     ← Back to site
                   </Link>
                 )}
@@ -344,7 +344,7 @@ function Shell({ step, children }: { step?: number; children: React.ReactNode })
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[60vh] bg-[radial-gradient(60%_60%_at_80%_0%,rgb(42_83_148/.25),transparent)]" />
       <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink/75 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 md:px-10">
-          <Link to="/" aria-label="NEXA home">
+          <Link href="/" aria-label="NEXA home">
             <Logo />
           </Link>
           {step !== undefined && (
@@ -352,7 +352,7 @@ function Shell({ step, children }: { step?: number; children: React.ReactNode })
               Reserve a seat · {step + 1}/{STEPS.length}
             </p>
           )}
-          <Link to="/" className="text-sm text-fg-2 transition-colors hover:text-fg">
+          <Link href="/" className="text-sm text-fg-2 transition-colors hover:text-fg">
             Exit
           </Link>
         </div>

@@ -10,5 +10,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     cssCodeSplit: true,
+    // The lazy three.js globe chunk is inherently ~250 kB gz; it never blocks first paint.
+    chunkSizeWarningLimit: 1000,
   },
 })

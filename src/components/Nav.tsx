@@ -1,6 +1,6 @@
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'wouter'
 import { cn } from '../lib/cn'
 import { scrollTo } from '../lib/useSmoothScroll'
 import { ButtonLink } from './Button'
@@ -59,7 +59,7 @@ export function Nav() {
           aria-label="Primary"
           className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-10"
         >
-          <Link to="/" aria-label="NEXA home" onClick={() => scrollTo(0)}>
+          <Link href="/" aria-label="NEXA home" onClick={() => scrollTo(0)}>
             <Logo />
           </Link>
 
